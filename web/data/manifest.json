@@ -1,0 +1,78 @@
+{
+  "built": "2026-12-12T15:23:00.753Z",
+  "crs": {
+    "analysis": "+proj=utm +zone=45 +datum=WGS84 +units=m",
+    "display": "WGS84 lon/lat"
+  },
+  "populationField": "pop (Census 2011 total population)",
+  "totals": {
+    "pop": 91164081,
+    "sc": 21440622,
+    "st": 5291059,
+    "electors": 68251008
+  },
+  "acs": 294,
+  "edges": 770,
+  "censusCoverage": {
+    "exact": 227,
+    "estimated": 67
+  },
+  "cleaning": {
+    "polygons": {
+      "raw": 294,
+      "analysis": 294
+    },
+    "totalAreaKm2": {
+      "rawSumOfACs": 88386.7,
+      "analysisSumOfACs": 88386.8
+    },
+    "stateUnionAreaKm2": {
+      "raw": 88386.7,
+      "analysis": 88386.8
+    },
+    "overlapKm2EstimateRaw": 0,
+    "perACAreaChange": {
+      "maxAbsPct": 0.102,
+      "meanAbsPct": 0.0014,
+      "worst": "BELEGHATA"
+    },
+    "adjacency": {
+      "rawEdges": 770,
+      "analysisEdges": 770,
+      "addedBySnapping": 0,
+      "removedBySnapping": 0,
+      "cornerOnlyContactsDropped": 0
+    },
+    "snapIntervalM": 50,
+    "minBorderM": 50
+  },
+  "sources": {
+    "boundaries": "datameet/maps assembly-constituencies/India_AC (2008 delimitation)",
+    "census": "Census of India 2011 village/town PCA via SHRUG v2.2 village key (CC BY-NC-SA 4.0; Asher, Lunt, Matsuura & Novosad 2021), WB_AC_datasets/wb_ac_master.csv",
+    "electors": "CEO West Bengal Elector_WBLA2026.pdf (informational only)"
+  },
+  "inputHashes": {
+    "data/raw/ac/India_AC.shp": "0e89b00a228b5500d0f7802492c615c34dcb67f72acaf6ec4a66575df0e31e70",
+    "WB_AC_datasets/wb_ac_master.csv": "3d6dd32d8fb90a195ed7ea990318149c856ed27387fdb7d263f64ef84b0d841f",
+    "data/raw/electors/Elector_WBLA2026.pdf": "242d56af4aa3cf568a4ac9f8c4f3f1b9cbb2c52a734669fb4076397104b987a4"
+  },
+  "outputHashes": {
+    "web/data/wb_ac.topojson": "feab83ca43a18accdc011e8727966b34cbb88a23dc6b7247721987189f74693c",
+    "web/data/wb_ac_analysis.topojson": "f4e5c5a630a10236101e9c262d83c5539241d4a8d91f7fa31d99e54f9e538766",
+    "web/data/wb_graph.json": "3b3916aa8a2cef77b603d18efb86e198a665dca1370867fba4351bfb97450812"
+  },
+  "connectivity": {
+    "source": "OpenStreetMap contributors (ODbL), openstreetmap.fr West Bengal extract",
+    "extractFile": "data/raw/osm/west_bengal-latest.osm.pbf",
+    "extractBytes": 136181192,
+    "linesUsed": "highway motorway..tertiary (+links), railway=rail, route=ferry",
+    "ways": 35829,
+    "segments": 944199,
+    "edges": 770,
+    "edgesWithRoad": 620,
+    "edgesWithRailOnly": 7,
+    "edgesWithFerryOnly": 16,
+    "edgesWithNoCrossing": 127,
+    "noCrossingBorderKm": 1065.2
+  }
+}

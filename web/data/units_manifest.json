@@ -1,0 +1,20 @@
+{
+  "outputHashes": {
+    "data/processed/units_graph_full.json": "7f6bd3d65078e38380083e636894a1d09be42860b19c24d483e09414bab8becc"
+  },
+  "connectivity": {
+    "source": "OpenStreetMap contributors (ODbL), openstreetmap.fr West Bengal extract",
+    "extractFile": "data/raw/osm/west_bengal-latest.osm.pbf",
+    "extractBytes": 136181192,
+    "linesUsed": "highway motorway..tertiary (+links), railway=rail, route=ferry",
+    "ways": 35829,
+    "segments": 944199,
+    "edges": 19636,
+    "virtualEdges": 30,
+    "edgesWithRoad": 8590,
+    "edgesWithRailOnly": 829,
+    "edgesWithFerryOnly": 69,
+    "edgesWithNoCrossing": 10118,
+    "noCrossingBorderKm": 22268.2
+  }
+}
