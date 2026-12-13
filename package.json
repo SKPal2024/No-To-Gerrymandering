@@ -1,0 +1,28 @@
+{
+  "name": "no-to-gerrymandering",
+  "version": "1.0.0",
+  "description": "Neutral, reproducible delimitation of West Bengal Assembly (441) and Lok Sabha (63) constituencies",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/test_engine.mjs && node scripts/test_delimit.mjs",
+    "build:data": "node scripts/pdftext.mjs data/raw/electors/Elector_WBLA2026.pdf > data/raw/electors/electors.txt && node scripts/parse_electors.mjs && node scripts/build_census.mjs && node scripts/build_geo.mjs && node scripts/build_data.mjs && node --max-old-space-size=6000 scripts/build_connectivity.mjs",
+    "build:connectivity": "node --max-old-space-size=6000 scripts/build_connectivity.mjs",
+    "fetch:boundaries": "node --max-old-space-size=8000 scripts/fetch_boundaries.mjs",
+    "build:units": "node scripts/extract_osm_places.mjs && node --max-old-space-size=8000 scripts/build_units.mjs && node --max-old-space-size=8000 scripts/build_unit_pop.mjs && node --max-old-space-size=8000 scripts/build_unit_graph.mjs && node --max-old-space-size=6000 scripts/build_connectivity.mjs data/processed/units_analysis.topojson data/processed/units_graph_full.json web/data/units_manifest.json && node scripts/build_unit_web.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "hyparquet": "^1.35.1",
+    "hyparquet-compressors": "^1.1.5",
+    "mapshaper": "^0.8.21",
+    "osm-pbf-parser-node": "^1.1.4",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "dependencies": {
+    "d3": "^7.9.2",
+    "topojson-client": "^3.1.0"
+  }
+}

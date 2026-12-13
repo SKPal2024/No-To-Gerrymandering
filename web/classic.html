@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classic: regroup 2008 ACs — No To Gerrymandering</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>No To Gerrymandering</h1>
+      <p class="sub">Classic tool: Lok Sabha seats re-grouped from the existing <strong>294 Assembly Constituencies</strong> (2008). For a full delimitation (441 ACs → 63 PCs) open the <a href="index.html">Delimitation lab</a>.</p>
+    </div>
+    <div class="view-switch" role="tablist" aria-label="Map view">
+      <button role="tab" data-view="generated" aria-selected="true">Generated</button>
+      <button role="tab" data-view="official" aria-selected="false">Official 2008</button>
+      <button role="tab" data-view="changes" aria-selected="false">What changed</button>
+      <button role="tab" data-view="acs" aria-selected="false">Assembly (294 ACs)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ───────── controls ───────── -->
+    <aside class="panel controls">
+      <h2>Rules</h2>
+      <label class="field">
+        <span>Seats</span>
+        <input id="k" type="number" min="2" max="80" value="42">
+        <small>West Bengal has 42 today. With 294 ACs, more seats means fewer ACs per seat and harder balancing.</small>
+      </label>
+      <label class="field">
+        <span>Population tolerance <output id="tolOut">±10%</output></span>
+        <input id="tol" type="range" min="5" max="20" step="1" value="10">
+        <small>Experimental threshold, not a legal rule: every seat's Census 2011 population must be within this % of the state average.</small>
+      </label>
+      <label class="field">
+        <span>District boundary penalty <output id="prefOut">0.5</output></span>
+        <input id="pref" type="range" min="0" max="1" step="0.1" value="0.5">
+        <small>A soft preference for cutting along district lines. Never a guarantee.</small>
+      </label>
+      <label class="field">
+        <span>Borders with no road/rail/ferry</span>
+        <select id="barrierMode">
+          <option value="penalty" selected>Discourage (penalty)</option>
+          <option value="ignore">Ignore (plain adjacency)</option>
+          <option value="remove">Forbid (hard rule)</option>
+        </select>
+        <small>Rivers, hills and forests: a shared border with no transport crossing is treated as a barrier.</small>
+      </label>
+      <details class="adv">
+        <summary>Advanced engine settings</summary>
+        <label class="field"><span>Barrier penalty <output id="barOut">1.0</output></span><input id="barPen" type="range" min="0" max="2" step="0.1" value="1"></label>
+        <label class="field"><span>Spanning trees</span>
+          <select id="treeMethod"><option value="kruskal" selected>Random-weight MST (Kruskal)</option><option value="wilson">Uniform (Wilson)</option></select></label>
+        <label class="field"><span>Population rule in the chain</span>
+          <select id="chainMode"><option value="strict" selected>Strict: both seats within tolerance</option><option value="pairwise">Pairwise: bound the pair's worst deviation</option></select></label>
+        <label class="field"><span>Cut-edge selection</span>
+          <select id="cutSel"><option value="uniform" selected>Uniform per AC adjacency</option><option value="length">By border length (experimental)</option></select></label>
+        <label class="field"><span>Chain steps</span><input id="steps" type="number" min="0" max="20000" step="100" value="1000"></label>
+      </details>
+      <label class="field">
+        <span>Random seed</span>
+        <div class="row">
+          <input id="seed" type="number" min="0" value="1">
+          <button id="dice" class="ghost" title="Random seed" aria-label="Random seed">⚄</button>
+        </div>
+        <small>Seed + settings + data version + engine version fully determine the map.</small>
+      </label>
+      <button id="generate" class="primary">Generate map</button>
+      <div id="progress" class="progress" hidden><div></div></div>
+      <p id="status" class="status" role="status"></p>
+
+      <h2>Ensemble audit</h2>
+      <div class="grid2">
+        <label class="field"><span>Chains</span><input id="ensChains" type="number" min="1" max="16" value="4"></label>
+        <label class="field"><span>Samples / chain</span><input id="ensSamples" type="number" min="5" max="1000" value="25"></label>
+        <label class="field"><span>Burn-in steps</span><input id="ensBurn" type="number" min="0" max="20000" step="100" value="500"></label>
+        <label class="field"><span>Steps between samples</span><input id="ensThin" type="number" min="1" max="2000" value="50"></label>
+      </div>
+      <button id="ensemble" class="secondary">Run ensemble</button>
+
+      <h2>Share &amp; export</h2>
+      <div class="btn-col">
+        <button id="share" class="ghost">Copy reproducible link</button>
+        <button id="exportGeo" class="ghost">Download seats (GeoJSON)</button>
+        <button id="exportCsv" class="ghost">Download AC → seat (CSV)</button>
+        <button id="exportMeta" class="ghost">Download run metadata (JSON)</button>
+      </div>
+
+      <details class="neutral">
+        <summary>What the algorithm can see</summary>
+        <ul>
+          <li>✔ AC boundaries, shared-border lengths</li>
+          <li>✔ Census 2011 population per AC</li>
+          <li>✔ District of each AC</li>
+          <li>✔ Whether a road, railway or ferry crosses each border</li>
+          <li>✘ Party votes, candidates, results, religion, caste</li>
+        </ul>
+        <p>SC/ST population is used only <em>after</em> a map is drawn, to allocate reserved seats. The 2008 map is used only for comparison.</p>
+      </details>
+    </aside>
+
+    <!-- ───────── map ───────── -->
+    <section class="panel mapwrap">
+      <div class="map-head">
+        <h2 id="mapTitle">Generated plan</h2>
+        <div class="toggles">
+          <label class="toggle" id="acColourWrap" hidden>Colour by
+            <select id="acColour">
+              <option value="each" selected>Each AC separately</option>
+              <option value="district">District</option>
+              <option value="seatNew">Generated Lok Sabha seat</option>
+              <option value="seat2008">2008 Lok Sabha seat</option>
+              <option value="pop">Population vs average AC</option>
+              <option value="res">SC / ST reservation</option>
+            </select></label>
+          <label class="toggle"><input id="overlay" type="checkbox" checked> 2008 boundaries</label>
+          <label class="toggle"><input id="barriers" type="checkbox"> No-crossing borders</label>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="map-box">
+        <svg id="map" role="img" aria-label="Map of West Bengal constituencies"></svg>
+        <div class="zoom" role="group" aria-label="Map zoom">
+          <button id="zoomIn" title="Zoom in (or Ctrl + scroll)" aria-label="Zoom in">+</button>
+          <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="zoomReset" title="Show the whole state" aria-label="Show the whole state">⤢</button>
+        </div>
+        <div id="legend" class="legend"></div>
+      </div>
+    </section>
+
+    <!-- ───────── details ───────── -->
+    <aside class="panel details">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="seats" aria-selected="true">Seats</button>
+        <button role="tab" data-tab="acs" aria-selected="false">ACs</button>
+        <button role="tab" data-tab="ens" aria-selected="false">Ensemble</button>
+        <button role="tab" data-tab="data" aria-selected="false">Data</button>
+        <button role="tab" data-tab="about" aria-selected="false">Method</button>
+      </div>
+      <div id="tab-seats" class="tab">
+        <table class="seats">
+          <thead><tr><th>#</th><th>Closest 2008 seat</th><th class="num">ACs</th><th class="num">Population</th><th class="num">Dev.</th><th class="num">PP</th><th class="num">Reock</th><th class="num">SC%</th><th class="num">ST%</th><th>Res.</th></tr></thead>
+          <tbody id="seatRows"></tbody>
+        </table>
+        <p class="note" id="resNote"></p>
+      </div>
+      <div id="tab-acs" class="tab" hidden>
+        <input id="acSearch" type="search" placeholder="Search AC name, number, district or seat" aria-label="Search assembly constituencies">
+        <p class="note" id="acCount"></p>
+        <table class="seats acs">
+          <thead><tr id="acHead"></tr></thead>
+          <tbody id="acRows"></tbody>
+        </table>
+        <p class="note"><sup>e</sup> = more than 10% of the AC's population is estimated, because a town spans several ACs. Dev. compares each AC with the average AC.</p>
+      </div>
+      <div id="tab-ens" class="tab" hidden>
+        <p class="note" id="ensIntro">Run an ensemble to see where the official 2008 map sits among maps drawn by the same neutral rules.</p>
+        <div id="ensAccounting"></div>
+        <div id="ensCharts"></div>
+        <div id="ensDiag"></div>
+        <label class="field" id="ensPickWrap" hidden>
+          <span>Open a sampled plan</span>
+          <select id="ensPick"></select>
+        </label>
+      </div>
+      <div id="tab-data" class="tab prose" hidden><div id="dataReport"></div></div>
+      <div id="tab-about" class="tab prose" hidden>
+        <h3>Three separate questions</h3>
+        <ol>
+          <li><strong>Legality:</strong> whole ACs inside one seat (Delimitation Act 2002, s.9(1)(b)); population as equal as practicable (Art. 81); reservation proportional (Art. 330). The tolerance used here is an experimental setting.</li>
+          <li><strong>Geographical quality:</strong> contiguity, compactness (Polsby–Popper, Reock, convex hull, boundary length), district splits, transport connectivity.</li>
+          <li><strong>Statistical neutrality:</strong> the engine sees no political data; the ensemble shows the range neutral rules produce, with sampling diagnostics.</li>
+        </ol>
+        <p>Passing one does not imply the others.</p>
+        <h3>How a map is drawn</h3>
+        <ol>
+          <li><strong>Graph.</strong> ACs are nodes. Two ACs are neighbours if they share at least 50 m of border (measured on unsimplified UTM geometry). Each border also records whether a road, railway or ferry crosses it.</li>
+          <li><strong>Start.</strong> Recursive bisection along random spanning trees, with backtracking, until every seat is connected and within tolerance.</li>
+          <li><strong>ReCom chain.</strong> Pick an AC-level cut edge uniformly (so seat pairs sharing more AC adjacencies are picked more often), merge the two seats, draw a spanning tree, re-split. Strict mode keeps both seats within tolerance; pairwise mode only bounds the pair's worst deviation.</li>
+          <li><strong>Penalties.</strong> Tree edges crossing a district line, or a border with no transport crossing, get a penalty. Preferences, not guarantees.</li>
+          <li><strong>Reservation</strong> is allocated after drawing, from Census SC/ST shares.</li>
+        </ol>
+        <h3>Limits</h3>
+        <ul>
+          <li>This re-groups existing 2008 ACs. It cannot redraw ACs, so it is not a full delimitation.</li>
+          <li>67 mostly urban ACs have part of their Census population estimated, because big towns span several ACs (see Data tab).</li>
+          <li>ReCom does not sample all valid plans uniformly; an outlier is a warning sign, not proof.</li>
+          <li>Transport data uses roads of tertiary class and above, railways and ferries only.</li>
+          <li>No sub-district (block, municipality) boundaries yet.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

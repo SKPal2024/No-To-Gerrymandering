@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delimitation lab — West Bengal Assembly &amp; Lok Sabha constituencies — No To Gerrymandering</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>No To Gerrymandering · Delimitation lab</h1>
+      <p class="sub">Draws <strong>West Bengal Assembly (294 → 441)</strong> and <strong>Lok Sabha (42 → 63)</strong> constituencies from Gram Panchayats and municipal wards, by neutral rules on Census 2011 population. A research simulation, not an official delimitation. <a href="classic.html">Classic tool (regroup the 2008 ACs)</a></p>
+    </div>
+    <div class="view-switch" role="tablist" aria-label="Map">
+      <button role="tab" data-mode="ac" aria-selected="true">Assembly (ACs)</button>
+      <button role="tab" data-mode="pc" aria-selected="false">Lok Sabha (PCs)</button>
+      <button role="tab" data-mode="old" aria-selected="false">2008 map</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ───────── controls ───────── -->
+    <aside class="panel controls">
+      <h2>1 · Assembly constituencies</h2>
+      <div class="grid2">
+        <label class="field"><span>Seats</span><input id="acK" type="number" min="23" max="900" value="441"></label>
+        <label class="field"><span>Seed</span><div class="row"><input id="seed" type="number" min="0" value="1"><button id="dice" class="ghost" title="Random seed" aria-label="Random seed">⚄</button></div></label>
+      </div>
+      <label class="field">
+        <span>Tolerance vs district average <output id="acTolOut">±10%</output></span>
+        <input id="acTol" type="range" min="3" max="15" step="1" value="10">
+        <small>Seats are first shared among the 23 districts by population. Every AC stays inside one district and within this % of that district's average AC.</small>
+      </label>
+      <label class="field">
+        <span>Keep CD blocks together <output id="blkOut">1.0</output></span>
+        <input id="blk" type="range" min="0" max="1" step="0.1" value="1">
+        <small>A soft penalty for splitting a block or town between ACs. Gram Panchayats and wards are never split.</small>
+      </label>
+
+      <h2>2 · Lok Sabha constituencies</h2>
+      <div class="grid2">
+        <label class="field"><span>Seats</span><input id="pcK" type="number" min="2" max="200" value="63"></label>
+        <label class="field"><span>Tolerance <output id="pcTolOut">±10%</output></span><input id="pcTol" type="range" min="3" max="15" step="1" value="10"></label>
+      </div>
+      <label class="field"><span>District boundary penalty <output id="dpOut">0.5</output></span>
+        <input id="dp" type="range" min="0" max="1" step="0.1" value="0.5">
+        <small>Each PC is made of whole new ACs. A soft preference for following district lines.</small></label>
+      <label class="toggle"><input id="exact" type="checkbox" checked> Equal number of ACs in every PC <small id="exactNote" class="note"></small></label>
+
+      <details class="adv">
+        <summary>Advanced engine settings</summary>
+        <label class="field"><span>Borders with no road/rail/ferry</span>
+          <select id="barrierMode"><option value="ignore" selected>Ignore</option><option value="penalty">Discourage (penalty)</option></select>
+          <small>Only main roads (tertiary and above), railways and ferries are mapped, so many village borders look "uncrossed".</small></label>
+        <label class="field"><span>Spanning trees</span>
+          <select id="treeMethod"><option value="kruskal" selected>Random-weight MST (Kruskal)</option><option value="wilson">Uniform (Wilson)</option></select></label>
+        <div class="grid2">
+          <label class="field"><span>AC steps / seat</span><input id="acSteps" type="number" min="0" max="500" value="30"></label>
+          <label class="field"><span>PC chain steps</span><input id="pcSteps" type="number" min="0" max="20000" step="100" value="2000"></label>
+        </div>
+        <label class="toggle"><input id="relax" type="checkbox" checked> If a district has no plan within tolerance, widen it there (reported)</label>
+      </details>
+
+      <button id="generate" class="primary">Generate both maps</button>
+      <div class="btn-row">
+        <button id="genAc" class="secondary">Only ACs</button>
+        <button id="genPc" class="secondary" disabled>Only PCs (from these ACs)</button>
+      </div>
+      <div id="progress" class="progress" hidden><div></div></div>
+      <p id="status" class="status" role="status">Loading data…</p>
+
+      <h2>Find a place</h2>
+      <input id="placeSearch" type="search" placeholder="Gram Panchayat, ward or town" aria-label="Find a place">
+      <ul id="placeHits" class="hits"></ul>
+
+      <h2>Share &amp; export</h2>
+      <div class="btn-col">
+        <button id="share" class="ghost">Copy reproducible link</button>
+        <button id="exAcGeo" class="ghost" disabled>ACs (GeoJSON)</button>
+        <button id="exPcGeo" class="ghost" disabled>PCs (GeoJSON)</button>
+        <button id="exAcCsv" class="ghost" disabled>AC table (CSV)</button>
+        <button id="exPcCsv" class="ghost" disabled>PC table (CSV)</button>
+        <button id="exUnitCsv" class="ghost" disabled>Unit → AC → PC (CSV)</button>
+        <button id="exMeta" class="ghost" disabled>Run metadata (JSON)</button>
+      </div>
+
+      <details class="neutral">
+        <summary>What the algorithm can see</summary>
+        <ul>
+          <li>✔ Gram Panchayat, ward and town boundaries; shared-border lengths</li>
+          <li>✔ Census 2011 population of each unit</li>
+          <li>✔ District and CD block of each unit</li>
+          <li>✔ Whether a road, railway or ferry crosses a border (optional)</li>
+          <li>✘ Party votes, candidates, results, religion, caste</li>
+        </ul>
+        <p>SC/ST population is used only <em>after</em> boundaries are drawn, to choose reserved seats. The 2008 map is used only for comparison.</p>
+      </details>
+    </aside>
+
+    <!-- ───────── map ───────── -->
+    <section class="panel mapwrap">
+      <div class="map-head">
+        <h2 id="mapTitle">Assembly constituencies</h2>
+        <div class="toggles">
+          <label class="toggle">Colour by
+            <select id="colour">
+              <option value="seat" selected>Each seat</option>
+              <option value="district">District</option>
+              <option value="dev">Population vs average</option>
+              <option value="res">SC / ST reservation</option>
+              <option value="density">Unit population density</option>
+            </select></label>
+          <label class="toggle"><input id="overlay" type="checkbox" checked> 2008 boundaries</label>
+          <label class="toggle"><input id="distLines" type="checkbox"> District lines</label>
+          <label class="toggle"><input id="labels" type="checkbox" checked> Numbers</label>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="map-box">
+        <svg id="map" role="img" aria-label="Map of West Bengal constituencies"></svg>
+        <div class="zoom" role="group" aria-label="Map zoom">
+          <button id="zoomIn" title="Zoom in (or Ctrl + scroll)" aria-label="Zoom in">+</button>
+          <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="zoomReset" title="Show the whole state" aria-label="Show the whole state">⤢</button>
+        </div>
+        <div id="legend" class="legend"></div>
+      </div>
+    </section>
+
+    <!-- ───────── details ───────── -->
+    <aside class="panel details">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="seats" aria-selected="true">Seats</button>
+        <button role="tab" data-tab="districts" aria-selected="false">Districts</button>
+        <button role="tab" data-tab="data" aria-selected="false">Data</button>
+        <button role="tab" data-tab="about" aria-selected="false">Method</button>
+      </div>
+      <div id="tab-seats" class="tab">
+        <input id="seatSearch" type="search" placeholder="Filter by number, district, 2008 seat or reservation" aria-label="Filter seats">
+        <table class="seats acs">
+          <thead><tr id="seatHead"></tr></thead>
+          <tbody id="seatRows"></tbody>
+        </table>
+        <p class="note" id="seatNote"></p>
+      </div>
+      <div id="tab-districts" class="tab" hidden><div id="districtReport"></div></div>
+      <div id="tab-data" class="tab prose" hidden><div id="dataReport"></div></div>
+      <div id="tab-about" class="tab prose" hidden>
+        <h3>Assembly constituencies (step 1)</h3>
+        <ol>
+          <li><strong>Building blocks.</strong> 7,157 units: Gram Panchayats (rural), municipal wards (Kolkata and 56 AMRUT towns), and 1 km cells for towns without a ward map. A unit is never split.</li>
+          <li><strong>Seats per district.</strong> The total (441) is shared among the 23 districts in proportion to Census 2011 population, by largest remainder, with at least one seat each.</li>
+          <li><strong>Drawing.</strong> Inside each district, ReCom (recursive spanning-tree bisection, then a recombination chain) draws connected ACs within ±tolerance of the district average. Tree edges across CD-block lines get a penalty, so blocks and towns tend to stay whole.</li>
+          <li><strong>Reservation</strong> (Art. 332; Delimitation Act 2002 s.9(1)(c),(d)): SC and ST totals are proportional to their population in the state, shared among districts by their SC/ST population, and given to the ACs with the highest SC/ST share in each district.</li>
+          <li><strong>Numbering</strong> runs district by district, from north to south.</li>
+        </ol>
+        <h3>Lok Sabha constituencies (step 2)</h3>
+        <ol>
+          <li>The new ACs are the building blocks (s.9(1)(b): an AC is never split between PCs). With 441 ACs and 63 seats each PC gets exactly 7 ACs, as today (294 = 42 × 7).</li>
+          <li>ReCom with a district-boundary penalty draws PCs within ±tolerance of the state average.</li>
+          <li>Reservation (Art. 330): ST seats where the ST share is highest; SC seats where the SC share is highest, spread so that SC seats do not border each other where avoidable.</li>
+        </ol>
+        <h3>Limits</h3>
+        <ul>
+          <li>Population is Census 2011 (the latest published Census). Town population without ward maps is spread over the town's area, so urban ACs carry some estimation (see Data).</li>
+          <li>Unit boundaries come from different sources (Bhuvan Gram Panchayats, AMRUT and Kolkata ward maps), cleaned to fit together; small gaps and overlaps are resolved automatically.</li>
+          <li>The 2008 comparison assigns each unit to the 2008 AC containing its centre.</li>
+          <li>ReCom does not sample all valid maps uniformly. Each seed is one fair draw, not "the best" map.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script type="module" src="js/delimit-app.js"></script>
+</body>
+</html>
