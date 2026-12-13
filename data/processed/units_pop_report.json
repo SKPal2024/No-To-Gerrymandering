@@ -1,0 +1,1238 @@
+{
+ "units": 10054,
+ "kinds": {
+  "kmc_ward": 145,
+  "ward": 1536,
+  "ulb_cell": 268,
+  "muni_cell": 1965,
+  "hole_cell": 2229,
+  "gp": 3910,
+  "hole": 1
+ },
+ "census": {
+  "pop": 91276115,
+  "sc": 21463270,
+  "st": 5296953
+ },
+ "assigned": {
+  "pop": 91229845,
+  "sc": 21456148,
+  "st": 5295715
+ },
+ "missingPop": 46270,
+ "villagesAndCTs": {
+  "villages": 40165,
+  "villagePop": 62067223,
+  "ct": 779,
+  "ctPop": 7937683,
+  "outsideAnyUnit": 24,
+  "unknownCode": 37,
+  "notLocatedSpreadBySubdistrict": [
+   "Dhakpara (3322)",
+   "Rangmuni (1411)",
+   "Debiganja (2042)",
+   "Bhajanpur (2401)",
+   "Chekarmari (876)",
+   "Katia (1736)",
+   "Jagir (1662)",
+   "Bagulahagi (813)",
+   "Sona Chandi (1751)",
+   "Purbba Salbari (2818)",
+   "Balichuka Paschim (1266)",
+   "Malduar (2993)",
+   "Goharran (1276)",
+   "Paschim Bannari (1422)",
+   "Patna (2406)",
+   "Uttar Rampur (1983)",
+   "Belan (4054)",
+   "Hatwar (2418)",
+   "Pachim Lahil (1487)",
+   "Manora (4117)",
+   "Suhiasani (1236)",
+   "Suhia (1559)",
+   "Dangi (349)",
+   "Matiari (1673)",
+   "Saidpur (1647)",
+   "Sadhanpur (655)",
+   "Baijuar (1237)",
+   "Anantapur (2134)",
+   "Gorahar (4823)",
+   "Bariol (3497)",
+   "Bhelabari (201)",
+   "Dhuripara (341)",
+   "Adwaita Nagar (6176)",
+   "Khojapur (157)",
+   "Dhumurbera (93)",
+   "Nowadih (1012)",
+   "Burijhor (373)",
+   "Mahulbani (203)",
+   "Kharibari (CT) (6660)"
+  ]
+ },
+ "statutoryTowns": [
+  [
+   "municipal polygon , by area",
+   {
+    "towns": 56,
+    "pop": 6394356
+   }
+  ],
+  [
+   "OSM point  + circle of Census area",
+   {
+    "towns": 31,
+    "pop": 2048709
+   }
+  ],
+  [
+   "AMRUT municipal boundary, by area",
+   {
+    "towns": 17,
+    "pop": 2788902
+   }
+  ],
+  [
+   "spread over",
+   {
+    "towns": 4,
+    "pop": 124976
+   }
+  ],
+  [
+   "census wards",
+   {
+    "towns": 21,
+    "pop": 9791716
+   }
+  ]
+ ],
+ "towns": [
+  {
+   "town": "Darjiling (M)",
+   "code": 801634,
+   "pop": 118805,
+   "wards": 32,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 20
+  },
+  {
+   "town": "Kalimpong (M)",
+   "code": 801635,
+   "pop": 49403,
+   "wards": 23,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 20
+  },
+  {
+   "town": "Mirik (NA)",
+   "code": 801636,
+   "pop": 11513,
+   "wards": 9,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 3
+  },
+  {
+   "town": "Kurseong (M)",
+   "code": 801637,
+   "pop": 42446,
+   "wards": 20,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 24
+  },
+  {
+   "town": "Siliguri (M Corp.) (Part)",
+   "code": 801638,
+   "pop": 513264,
+   "wards": 47,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 29
+  },
+  {
+   "town": "Mal (M)",
+   "code": 801639,
+   "pop": 25218,
+   "wards": 15,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 4
+  },
+  {
+   "town": "Jalpaiguri (M)",
+   "code": 801640,
+   "pop": 107341,
+   "wards": 25,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 21
+  },
+  {
+   "town": "Dhupguri (M)",
+   "code": 801641,
+   "pop": 44719,
+   "wards": 16,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 7
+  },
+  {
+   "town": "Alipurduar (M)",
+   "code": 801642,
+   "pop": 65232,
+   "wards": 20,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 20
+  },
+  {
+   "town": "Haldibari (M)",
+   "code": 801643,
+   "pop": 14404,
+   "wards": 11,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 6
+  },
+  {
+   "town": "Mekliganj (M)",
+   "code": 801644,
+   "pop": 9127,
+   "wards": 9,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 8
+  },
+  {
+   "town": "Mathabhanga (M)",
+   "code": 801645,
+   "pop": 23890,
+   "wards": 12,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 8
+  },
+  {
+   "town": "Koch Bihar (M)",
+   "code": 801646,
+   "pop": 77935,
+   "wards": 20,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 17
+  },
+  {
+   "town": "Tufanganj (M)",
+   "code": 801647,
+   "pop": 20998,
+   "wards": 12,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 13
+  },
+  {
+   "town": "Dinhata (M)",
+   "code": 801648,
+   "pop": 36124,
+   "wards": 15,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 13
+  },
+  {
+   "town": "Islampur (M)",
+   "code": 801649,
+   "pop": 54340,
+   "wards": 17,
+   "method": "OSM point (suburb) + circle of Census area",
+   "units": 15
+  },
+  {
+   "town": "Dalkhola (M)",
+   "code": 801650,
+   "pop": 36930,
+   "wards": 14,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 29
+  },
+  {
+   "town": "Raiganj (M)",
+   "code": 801651,
+   "pop": 183612,
+   "wards": 26,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 27
+  },
+  {
+   "town": "Kaliaganj (M)",
+   "code": 801652,
+   "pop": 53530,
+   "wards": 17,
+   "method": "spread over 2008 AC 34 (not located)",
+   "units": 76
+  },
+  {
+   "town": "Gangarampur (M)",
+   "code": 801653,
+   "pop": 56217,
+   "wards": 18,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 15
+  },
+  {
+   "town": "Balurghat (M)",
+   "code": 801654,
+   "pop": 153279,
+   "wards": 24,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 36
+  },
+  {
+   "town": "Old Malda (M)",
+   "code": 801655,
+   "pop": 84012,
+   "wards": 18,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 20
+  },
+  {
+   "town": "English Bazar (M)",
+   "code": 801656,
+   "pop": 205521,
+   "wards": 25,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 47
+  },
+  {
+   "town": "Dhulian (M)",
+   "code": 801657,
+   "pop": 95706,
+   "wards": 19,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 7
+  },
+  {
+   "town": "Jangipur (M)",
+   "code": 801658,
+   "pop": 88165,
+   "wards": 20,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 35
+  },
+  {
+   "town": "Jiaganj-Azimganj (M)",
+   "code": 801659,
+   "pop": 51790,
+   "wards": 17,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 23
+  },
+  {
+   "town": "Murshidabad (M)",
+   "code": 801660,
+   "pop": 44019,
+   "wards": 16,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 27
+  },
+  {
+   "town": "Kandi (M)",
+   "code": 801661,
+   "pop": 55632,
+   "wards": 17,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 22
+  },
+  {
+   "town": "Berhampore (M)",
+   "code": 801662,
+   "pop": 195223,
+   "wards": 25,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 42
+  },
+  {
+   "town": "Beldanga (M)",
+   "code": 801663,
+   "pop": 29205,
+   "wards": 14,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 13
+  },
+  {
+   "town": "Nalhati (M)",
+   "code": 801664,
+   "pop": 41534,
+   "wards": 16,
+   "method": "OSM point (village) + circle of Census area",
+   "units": 16
+  },
+  {
+   "town": "Rampurhat (M)",
+   "code": 801665,
+   "pop": 57833,
+   "wards": 17,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 17
+  },
+  {
+   "town": "Suri (M)",
+   "code": 801666,
+   "pop": 67864,
+   "wards": 18,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 20
+  },
+  {
+   "town": "Sainthia (M)",
+   "code": 801667,
+   "pop": 44601,
+   "wards": 16,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 19
+  },
+  {
+   "town": "Dubrajpur (M)",
+   "code": 801668,
+   "pop": 38041,
+   "wards": 15,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 21
+  },
+  {
+   "town": "Bolpur (M)",
+   "code": 801669,
+   "pop": 80210,
+   "wards": 18,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 17
+  },
+  {
+   "town": "Kulti (M)",
+   "code": 801670,
+   "pop": 313809,
+   "wards": 35,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 18
+  },
+  {
+   "town": "Asansol (M Corp.)",
+   "code": 801671,
+   "pop": 563917,
+   "wards": 50,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 118
+  },
+  {
+   "town": "Jamuria (M)",
+   "code": 801672,
+   "pop": 149220,
+   "wards": 24,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 31
+  },
+  {
+   "town": "Raniganj (M)",
+   "code": 801673,
+   "pop": 129441,
+   "wards": 22,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 20
+  },
+  {
+   "town": "Durgapur (M Corp.)",
+   "code": 801674,
+   "pop": 566517,
+   "wards": 43,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 76
+  },
+  {
+   "town": "Katwa (M)",
+   "code": 801675,
+   "pop": 81615,
+   "wards": 19,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 12
+  },
+  {
+   "town": "Dainhat (M)",
+   "code": 801676,
+   "pop": 24397,
+   "wards": 14,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 15
+  },
+  {
+   "town": "Guskara (M)",
+   "code": 801677,
+   "pop": 35388,
+   "wards": 15,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 24
+  },
+  {
+   "town": "Barddhaman (M)",
+   "code": 801678,
+   "pop": 314265,
+   "wards": 35,
+   "method": "census wards",
+   "units": 52
+  },
+  {
+   "town": "Kalna (M)",
+   "code": 801679,
+   "pop": 56722,
+   "wards": 18,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 12
+  },
+  {
+   "town": "Memari (M)",
+   "code": 801680,
+   "pop": 41451,
+   "wards": 16,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 17
+  },
+  {
+   "town": "Nabadwip (M)",
+   "code": 801681,
+   "pop": 125543,
+   "wards": 24,
+   "method": "census wards",
+   "units": 42
+  },
+  {
+   "town": "Krishnanagar (M)",
+   "code": 801682,
+   "pop": 153062,
+   "wards": 24,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 25
+  },
+  {
+   "town": "Santipur (M)",
+   "code": 801683,
+   "pop": 151777,
+   "wards": 24,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 24
+  },
+  {
+   "town": "Taherpur (NA)",
+   "code": 801684,
+   "pop": 38039,
+   "wards": 17,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 8
+  },
+  {
+   "town": "Birnagar (M)",
+   "code": 801685,
+   "pop": 30799,
+   "wards": 14,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 9
+  },
+  {
+   "town": "Ranaghat (M)",
+   "code": 801686,
+   "pop": 75365,
+   "wards": 19,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 18
+  },
+  {
+   "town": "Cooper's Camp (NA)",
+   "code": 801687,
+   "pop": 23119,
+   "wards": 13,
+   "method": "spread over 2008 AC 89 (not located)",
+   "units": 24
+  },
+  {
+   "town": "Chakdaha (M)",
+   "code": 801688,
+   "pop": 95203,
+   "wards": 21,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 24
+  },
+  {
+   "town": "Kalyani (M)",
+   "code": 801689,
+   "pop": 100575,
+   "wards": 20,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 21
+  },
+  {
+   "town": "Gayespur (M)",
+   "code": 801690,
+   "pop": 58998,
+   "wards": 18,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 26
+  },
+  {
+   "town": "Bongaon (M)",
+   "code": 801691,
+   "pop": 108864,
+   "wards": 22,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 22
+  },
+  {
+   "town": "Halisahar (M)",
+   "code": 801692,
+   "pop": 124939,
+   "wards": 23,
+   "method": "census wards",
+   "units": 35
+  },
+  {
+   "town": "Kanchrapara (M)",
+   "code": 801693,
+   "pop": 129576,
+   "wards": 27,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 24
+  },
+  {
+   "town": "Naihati (M)",
+   "code": 801694,
+   "pop": 217900,
+   "wards": 31,
+   "method": "census wards",
+   "units": 61
+  },
+  {
+   "town": "Bhatpara (M)",
+   "code": 801695,
+   "pop": 386019,
+   "wards": 36,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 35
+  },
+  {
+   "town": "Gobardanga (M)",
+   "code": 801696,
+   "pop": 45377,
+   "wards": 17,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 7
+  },
+  {
+   "town": "Habra (M)",
+   "code": 801697,
+   "pop": 147221,
+   "wards": 23,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 70
+  },
+  {
+   "town": "Ashokenagar Kalyangarh (M)",
+   "code": 801698,
+   "pop": 121592,
+   "wards": 22,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 23
+  },
+  {
+   "town": "Garulia (M)",
+   "code": 801699,
+   "pop": 85336,
+   "wards": 20,
+   "method": "OSM point (neighbourhood) + circle of Census area",
+   "units": 31
+  },
+  {
+   "town": "North Barrackpore (M)",
+   "code": 801700,
+   "pop": 132806,
+   "wards": 23,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 44
+  },
+  {
+   "town": "Barrackpur Cantonment (CB)",
+   "code": 801701,
+   "pop": 17380,
+   "wards": 7,
+   "method": "spread over 2008 AC 107 (not located)",
+   "units": 95
+  },
+  {
+   "town": "Barrackpore (M)",
+   "code": 801702,
+   "pop": 152783,
+   "wards": 24,
+   "method": "census wards",
+   "units": 35
+  },
+  {
+   "town": "Titagarh (M)",
+   "code": 801703,
+   "pop": 116541,
+   "wards": 23,
+   "method": "census wards",
+   "units": 39
+  },
+  {
+   "town": "Khardah (M)",
+   "code": 801704,
+   "pop": 108496,
+   "wards": 22,
+   "method": "census wards",
+   "units": 36
+  },
+  {
+   "town": "Panihati (M)",
+   "code": 801705,
+   "pop": 377347,
+   "wards": 35,
+   "method": "census wards",
+   "units": 50
+  },
+  {
+   "town": "Baduria (M)",
+   "code": 801706,
+   "pop": 52493,
+   "wards": 17,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 50
+  },
+  {
+   "town": "Barasat (M)",
+   "code": 801707,
+   "pop": 278435,
+   "wards": 32,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 50
+  },
+  {
+   "town": "Madhyamgram (M)",
+   "code": 801708,
+   "pop": 196127,
+   "wards": 25,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 52
+  },
+  {
+   "town": "New Barrackpore (M)",
+   "code": 801709,
+   "pop": 76846,
+   "wards": 20,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 30
+  },
+  {
+   "town": "North DumDum (M)",
+   "code": 801710,
+   "pop": 249142,
+   "wards": 31,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 34
+  },
+  {
+   "town": "Kamarhati (M)",
+   "code": 801711,
+   "pop": 330211,
+   "wards": 35,
+   "method": "census wards",
+   "units": 68
+  },
+  {
+   "town": "Baranagar (M)",
+   "code": 801712,
+   "pop": 245213,
+   "wards": 34,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 36
+  },
+  {
+   "town": "Dum Dum (M)",
+   "code": 801713,
+   "pop": 114786,
+   "wards": 22,
+   "method": "census wards",
+   "units": 40
+  },
+  {
+   "town": "South DumDum (M)",
+   "code": 801714,
+   "pop": 403316,
+   "wards": 35,
+   "method": "census wards",
+   "units": 62
+  },
+  {
+   "town": "Rajarhat Gopalpur (M)",
+   "code": 801715,
+   "pop": 402844,
+   "wards": 35,
+   "method": "OSM point (suburb) + circle of Census area",
+   "units": 78
+  },
+  {
+   "town": "Bidhannagar (M)",
+   "code": 801716,
+   "pop": 215514,
+   "wards": 25,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 100
+  },
+  {
+   "town": "Nabadiganta Industrial Township (ITS)",
+   "code": 801717,
+   "pop": 1095,
+   "wards": 1,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 8
+  },
+  {
+   "town": "Basirhat (M)",
+   "code": 801718,
+   "pop": 125254,
+   "wards": 22,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 50
+  },
+  {
+   "town": "Taki (M)",
+   "code": 801719,
+   "pop": 38263,
+   "wards": 16,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 5
+  },
+  {
+   "town": "Bansberia (M)",
+   "code": 801720,
+   "pop": 103920,
+   "wards": 22,
+   "method": "census wards",
+   "units": 37
+  },
+  {
+   "town": "Hugli-Chinsurah (M)",
+   "code": 801721,
+   "pop": 179931,
+   "wards": 31,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 32
+  },
+  {
+   "town": "Chandannagar (M Corp)",
+   "code": 801722,
+   "pop": 166867,
+   "wards": 33,
+   "method": "census wards",
+   "units": 50
+  },
+  {
+   "town": "Tarakeswar (M)",
+   "code": 801723,
+   "pop": 30947,
+   "wards": 15,
+   "method": "spread over 2008 AC 198 (not located)",
+   "units": 36
+  },
+  {
+   "town": "Arambag (M)",
+   "code": 801724,
+   "pop": 66175,
+   "wards": 18,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 43
+  },
+  {
+   "town": "Bhadreswar (M)",
+   "code": 801725,
+   "pop": 101477,
+   "wards": 20,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 17
+  },
+  {
+   "town": "Champdani (M)",
+   "code": 801726,
+   "pop": 111251,
+   "wards": 22,
+   "method": "census wards",
+   "units": 32
+  },
+  {
+   "town": "Baidyabati (M)",
+   "code": 801727,
+   "pop": 121110,
+   "wards": 22,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 23
+  },
+  {
+   "town": "Serampore (M)",
+   "code": 801728,
+   "pop": 181842,
+   "wards": 25,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 29
+  },
+  {
+   "town": "Rishra (M)",
+   "code": 801729,
+   "pop": 124577,
+   "wards": 23,
+   "method": "census wards",
+   "units": 41
+  },
+  {
+   "town": "Konnagar (M)",
+   "code": 801730,
+   "pop": 76172,
+   "wards": 19,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 17
+  },
+  {
+   "town": "Dankuni (M)",
+   "code": 801731,
+   "pop": 94936,
+   "wards": 19,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 27
+  },
+  {
+   "town": "Uttarpara Kotrung (M)",
+   "code": 801732,
+   "pop": 159147,
+   "wards": 24,
+   "method": "census wards",
+   "units": 46
+  },
+  {
+   "town": "Bankura (M)",
+   "code": 801733,
+   "pop": 137386,
+   "wards": 23,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 40
+  },
+  {
+   "town": "Sonamukhi (M)",
+   "code": 801734,
+   "pop": 29085,
+   "wards": 15,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 8
+  },
+  {
+   "town": "Bishnupur (M)",
+   "code": 801735,
+   "pop": 67783,
+   "wards": 19,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 31
+  },
+  {
+   "town": "Jhalda (M)",
+   "code": 801736,
+   "pop": 19544,
+   "wards": 12,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 12
+  },
+  {
+   "town": "Raghunathpur (M)",
+   "code": 801737,
+   "pop": 25561,
+   "wards": 13,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 5
+  },
+  {
+   "town": "Puruliya (M)",
+   "code": 801738,
+   "pop": 121067,
+   "wards": 22,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 32
+  },
+  {
+   "town": "Bally (M)",
+   "code": 801739,
+   "pop": 293373,
+   "wards": 35,
+   "method": "census wards",
+   "units": 57
+  },
+  {
+   "town": "Haora (M Corp)",
+   "code": 801740,
+   "pop": 1077075,
+   "wards": 50,
+   "method": "census wards",
+   "units": 79
+  },
+  {
+   "town": "Uluberia (M)",
+   "code": 801741,
+   "pop": 235345,
+   "wards": 30,
+   "method": "AMRUT municipal boundary, by area",
+   "units": 32
+  },
+  {
+   "town": "Kolkata (M Corp.)",
+   "code": 801742,
+   "pop": 4496694,
+   "wards": 141,
+   "method": "census wards",
+   "units": 161
+  },
+  {
+   "town": "Maheshtala (M)",
+   "code": 801743,
+   "pop": 448317,
+   "wards": 35,
+   "method": "census wards",
+   "units": 65
+  },
+  {
+   "town": "Budge Budge (M)",
+   "code": 801744,
+   "pop": 76837,
+   "wards": 20,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 17
+  },
+  {
+   "town": "Pujali (M)",
+   "code": 801745,
+   "pop": 37047,
+   "wards": 15,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 15
+  },
+  {
+   "town": "Rajpur Sonarpur (M)",
+   "code": 801746,
+   "pop": 424368,
+   "wards": 35,
+   "method": "census wards",
+   "units": 62
+  },
+  {
+   "town": "Baruipur (M)",
+   "code": 801747,
+   "pop": 53128,
+   "wards": 17,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 17
+  },
+  {
+   "town": "Diamond Harbour (M)",
+   "code": 801748,
+   "pop": 41802,
+   "wards": 16,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 22
+  },
+  {
+   "town": "Jaynagar Mazilpur (M)",
+   "code": 801749,
+   "pop": 25922,
+   "wards": 14,
+   "method": "OSM point (city) + circle of Census area",
+   "units": 14
+  },
+  {
+   "town": "Ramjibanpur (M)",
+   "code": 801750,
+   "pop": 19611,
+   "wards": 11,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 30
+  },
+  {
+   "town": "Kshirpai (M)",
+   "code": 801751,
+   "pop": 16384,
+   "wards": 10,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 25
+  },
+  {
+   "town": "Chandrakona (M)",
+   "code": 801752,
+   "pop": 23629,
+   "wards": 12,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 22
+  },
+  {
+   "town": "Kharar (M)",
+   "code": 801753,
+   "pop": 12118,
+   "wards": 10,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 15
+  },
+  {
+   "town": "Ghatal (M)",
+   "code": 801754,
+   "pop": 54591,
+   "wards": 17,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 36
+  },
+  {
+   "town": "Medinipur (M)",
+   "code": 801755,
+   "pop": 169264,
+   "wards": 24,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 40
+  },
+  {
+   "town": "Jhargram (M)",
+   "code": 801756,
+   "pop": 61712,
+   "wards": 17,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 39
+  },
+  {
+   "town": "Kharagpur (M)",
+   "code": 801757,
+   "pop": 207604,
+   "wards": 29,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 57
+  },
+  {
+   "town": "Panskura (M)",
+   "code": 801758,
+   "pop": 57932,
+   "wards": 17,
+   "method": "OSM point (town) + circle of Census area",
+   "units": 6
+  },
+  {
+   "town": "Tamluk (M)",
+   "code": 801759,
+   "pop": 65306,
+   "wards": 20,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 44
+  },
+  {
+   "town": "Haldia (M)",
+   "code": 801760,
+   "pop": 200827,
+   "wards": 26,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 160
+  },
+  {
+   "town": "Egra (M)",
+   "code": 801761,
+   "pop": 30148,
+   "wards": 14,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 29
+  },
+  {
+   "town": "Contai (M)",
+   "code": 801762,
+   "pop": 92226,
+   "wards": 20,
+   "method": "municipal polygon (panchayat layer), by area",
+   "units": 28
+  }
+ ],
+ "byDistrict": [
+  [
+   "ALIPURDUAR",
+   1533516
+  ],
+  [
+   "BANKURA",
+   3595728
+  ],
+  [
+   "BIRBHUM",
+   3501094
+  ],
+  [
+   "COOCHBEHAR",
+   2824610
+  ],
+  [
+   "DAKSHIN DINAJPUR",
+   1704376
+  ],
+  [
+   "DARJEELING",
+   1778503
+  ],
+  [
+   "HOOGHLY",
+   5515195
+  ],
+  [
+   "HOWRAH",
+   4879607
+  ],
+  [
+   "JALPAIGURI",
+   2150334
+  ],
+  [
+   "JHARGRAM",
+   1141375
+  ],
+  [
+   "KALIMPONG",
+   251236
+  ],
+  [
+   "KOLKATA",
+   2674792
+  ],
+  [
+   "MALDA",
+   3957714
+  ],
+  [
+   "MURSHIDABAD",
+   7102937
+  ],
+  [
+   "NADIA",
+   5150842
+  ],
+  [
+   "NORTH 24 PARGANAS",
+   10105475
+  ],
+  [
+   "PASCHIM BARDHAMAN",
+   2781565
+  ],
+  [
+   "PASCHIM MEDINIPUR",
+   4792122
+  ],
+  [
+   "PURBA BARDHAMAN",
+   4942974
+  ],
+  [
+   "PURBO MEDINIPUR",
+   5047534
+  ],
+  [
+   "PURULIA",
+   2947115
+  ],
+  [
+   "SOUTH 24 PARGANAS",
+   9861912
+  ],
+  [
+   "UTTAR DINAJPUR",
+   2989289
+  ]
+ ],
+ "zeroPopUnits": 2942
+}
